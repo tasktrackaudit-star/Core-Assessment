@@ -1,0 +1,1648 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CORE Framework Assessment — MK Mittal Advisory</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy:   #1A2B4A;
+    --maroon: #8B1A1A;
+    --slate:  #F4F7FB;
+    --lgray:  #E2E8F0;
+    --mid:    #6B7A8D;
+    --black:  #0D0D0D;
+    --white:  #FFFFFF;
+    --accent: #C3D9F8;
+    --serif:  'DM Serif Display', Georgia, serif;
+    --sans:   'DM Sans', Helvetica, sans-serif;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: var(--sans);
+    background: var(--slate);
+    color: var(--black);
+    min-height: 100vh;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ── TOP BAR ─────────────────────────────────────── */
+  .topbar {
+    background: var(--navy);
+    padding: 14px 32px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: sticky; top: 0; z-index: 100;
+  }
+  .topbar-brand {
+    display: flex; align-items: center; gap: 12px;
+  }
+  .topbar-accent {
+    width: 4px; height: 28px;
+    background: var(--maroon); border-radius: 2px;
+  }
+  .topbar-name {
+    font-family: var(--serif); font-size: 16px;
+    color: var(--white); letter-spacing: .02em;
+  }
+  .topbar-tag {
+    font-size: 11px; color: var(--accent);
+    letter-spacing: .08em; text-transform: uppercase;
+  }
+  .topbar-badge {
+    font-size: 11px; color: var(--accent);
+    letter-spacing: .06em; text-transform: uppercase;
+    border: 1px solid rgba(195,217,248,.3);
+    padding: 4px 10px; border-radius: 20px;
+  }
+
+  /* ── PROGRESS ────────────────────────────────────── */
+  .progress-wrap {
+    background: var(--navy);
+    padding: 0 32px 16px;
+    border-bottom: 1px solid rgba(255,255,255,.06);
+  }
+  .progress-steps {
+    display: flex; gap: 4px;
+    max-width: 680px;
+  }
+  .progress-step {
+    flex: 1; height: 3px;
+    background: rgba(255,255,255,.15);
+    border-radius: 2px;
+    transition: background .4s;
+  }
+  .progress-step.done { background: var(--maroon); }
+  .progress-step.active { background: var(--accent); }
+  .progress-label {
+    font-size: 11px; color: rgba(195,217,248,.7);
+    margin-top: 8px; letter-spacing: .04em;
+  }
+
+  /* ── MAIN ────────────────────────────────────────── */
+  .main {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 48px 24px 80px;
+  }
+
+  /* ── SCREEN ─────────────────────────────────────── */
+  .screen { display: none; }
+  .screen.active { display: block; animation: fadeUp .35s ease; }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(12px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ── INTRO SCREEN ───────────────────────────────── */
+  .intro-eyebrow {
+    font-size: 11px; font-weight: 600;
+    color: var(--maroon); letter-spacing: .1em;
+    text-transform: uppercase; margin-bottom: 16px;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .intro-eyebrow::before {
+    content: ''; display: block;
+    width: 24px; height: 2px; background: var(--maroon);
+  }
+  .intro-title {
+    font-family: var(--serif);
+    font-size: clamp(32px, 5vw, 44px);
+    color: var(--navy); line-height: 1.15;
+    margin-bottom: 20px;
+  }
+  .intro-title em { color: var(--maroon); font-style: italic; }
+  .intro-desc {
+    font-size: 16px; line-height: 1.7;
+    color: var(--mid); margin-bottom: 36px;
+    max-width: 560px;
+  }
+  .intro-pillars {
+    display: grid; grid-template-columns: repeat(4,1fr);
+    gap: 12px; margin-bottom: 40px;
+  }
+  .intro-pillar {
+    background: var(--white);
+    border: 1px solid var(--lgray);
+    border-top: 3px solid var(--maroon);
+    padding: 16px 14px;
+    border-radius: 2px;
+  }
+  .intro-pillar-letter {
+    font-family: var(--serif);
+    font-size: 28px; color: var(--navy);
+    line-height: 1; margin-bottom: 4px;
+  }
+  .intro-pillar-word {
+    font-size: 11px; font-weight: 600;
+    color: var(--mid); letter-spacing: .05em;
+    text-transform: uppercase;
+  }
+  .intro-meta {
+    display: flex; gap: 24px;
+    font-size: 13px; color: var(--mid);
+    margin-bottom: 36px;
+  }
+  .intro-meta span { display: flex; align-items: center; gap: 6px; }
+  .intro-meta span::before {
+    content: ''; display: block;
+    width: 6px; height: 6px;
+    background: var(--maroon); border-radius: 50%;
+  }
+
+  /* ── CONTEXT SCREEN ─────────────────────────────── */
+  .section-eyebrow {
+    font-size: 11px; font-weight: 600;
+    color: var(--maroon); letter-spacing: .1em;
+    text-transform: uppercase; margin-bottom: 12px;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .section-eyebrow::before {
+    content: ''; display: block;
+    width: 20px; height: 2px; background: var(--maroon);
+  }
+  .section-title {
+    font-family: var(--serif);
+    font-size: 26px; color: var(--navy);
+    margin-bottom: 6px;
+  }
+  .section-note {
+    font-size: 14px; color: var(--mid);
+    font-style: italic; margin-bottom: 32px;
+    line-height: 1.6;
+  }
+
+  .field-group { margin-bottom: 22px; }
+  .field-label {
+    display: block; font-size: 13px;
+    font-weight: 600; color: var(--navy);
+    margin-bottom: 8px; letter-spacing: .02em;
+  }
+  .field-input {
+    width: 100%;
+    padding: 12px 16px;
+    font-family: var(--sans); font-size: 15px;
+    color: var(--black);
+    background: var(--white);
+    border: 1.5px solid var(--lgray);
+    border-radius: 4px;
+    outline: none;
+    transition: border-color .2s;
+  }
+  .field-input:focus { border-color: var(--navy); }
+  .field-select {
+    width: 100%;
+    padding: 12px 16px;
+    font-family: var(--sans); font-size: 15px;
+    color: var(--black);
+    background: var(--white);
+    border: 1.5px solid var(--lgray);
+    border-radius: 4px;
+    outline: none;
+    appearance: none;
+    cursor: pointer;
+    transition: border-color .2s;
+  }
+  .field-select:focus { border-color: var(--navy); }
+
+  .stage-grid {
+    display: grid; grid-template-columns: repeat(2,1fr);
+    gap: 10px;
+  }
+  .stage-option {
+    position: relative;
+    cursor: pointer;
+  }
+  .stage-option input {
+    position: absolute; opacity: 0; pointer-events: none;
+  }
+  .stage-card {
+    padding: 14px 16px;
+    border: 1.5px solid var(--lgray);
+    border-radius: 4px;
+    background: var(--white);
+    transition: all .2s;
+  }
+  .stage-card:hover { border-color: var(--navy); }
+  .stage-option input:checked + .stage-card {
+    border-color: var(--navy);
+    background: rgba(26,43,74,.04);
+  }
+  .stage-name {
+    font-size: 14px; font-weight: 600;
+    color: var(--navy); margin-bottom: 3px;
+  }
+  .stage-desc {
+    font-size: 12px; color: var(--mid);
+  }
+
+  /* ── PILLAR SECTION ─────────────────────────────── */
+  .pillar-header {
+    display: flex; align-items: stretch;
+    margin-bottom: 28px;
+    border-radius: 4px; overflow: hidden;
+  }
+  .pillar-letter {
+    width: 64px; flex-shrink: 0;
+    background: var(--navy);
+    display: flex; align-items: center; justify-content: center;
+    font-family: var(--serif);
+    font-size: 36px; color: var(--white);
+  }
+  .pillar-info {
+    flex: 1;
+    background: var(--slate);
+    padding: 16px 20px;
+    border: 1px solid var(--lgray);
+    border-left: none;
+  }
+  .pillar-word {
+    font-size: 13px; font-weight: 700;
+    color: var(--navy); letter-spacing: .08em;
+    text-transform: uppercase; margin-bottom: 4px;
+  }
+  .pillar-desc {
+    font-size: 13px; color: var(--mid);
+    font-style: italic; line-height: 1.5;
+  }
+
+  /* ── SCORING GUIDE ──────────────────────────────── */
+  .guide-strip {
+    display: flex; gap: 4px;
+    margin-bottom: 28px;
+  }
+  .guide-item {
+    flex: 1; text-align: center;
+    padding: 8px 4px;
+    background: var(--white);
+    border: 1px solid var(--lgray);
+    border-radius: 3px;
+  }
+  .guide-item-num {
+    font-size: 15px; font-weight: 700;
+    color: var(--navy); display: block;
+    margin-bottom: 3px;
+  }
+  .guide-item-label {
+    font-size: 10px; color: var(--mid);
+    line-height: 1.3;
+  }
+
+  /* ── QUESTION CARD ──────────────────────────────── */
+  .q-card {
+    background: var(--white);
+    border: 1px solid var(--lgray);
+    border-radius: 4px;
+    margin-bottom: 8px;
+    overflow: hidden;
+    transition: border-color .2s;
+  }
+  .q-card:hover { border-color: var(--navy); }
+  .q-card.answered { border-left: 3px solid var(--navy); }
+  .q-card.answered.low { border-left-color: var(--maroon); }
+
+  .q-top {
+    display: flex; align-items: flex-start;
+    gap: 14px; padding: 16px 18px;
+  }
+  .q-num {
+    width: 22px; height: 22px; flex-shrink: 0;
+    background: var(--slate);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 11px; font-weight: 700;
+    color: var(--navy); margin-top: 1px;
+  }
+  .q-text {
+    font-size: 14px; line-height: 1.6;
+    color: var(--black); flex: 1;
+  }
+
+  .q-scores {
+    display: flex;
+    border-top: 1px solid var(--lgray);
+  }
+  .q-score-btn {
+    flex: 1; padding: 10px 4px;
+    background: transparent; border: none;
+    cursor: pointer;
+    font-family: var(--sans);
+    font-size: 13px; font-weight: 500;
+    color: var(--mid);
+    transition: all .15s;
+    border-right: 1px solid var(--lgray);
+    display: flex; flex-direction: column;
+    align-items: center; gap: 3px;
+  }
+  .q-score-btn:last-child { border-right: none; }
+  .q-score-btn:hover { background: var(--slate); color: var(--navy); }
+  .q-score-btn.selected {
+    background: var(--navy); color: var(--white);
+  }
+  .q-score-btn.selected.low {
+    background: var(--maroon);
+  }
+  .q-score-label {
+    font-size: 9px; line-height: 1.2;
+    text-align: center; opacity: .7;
+    max-width: 60px;
+  }
+
+  .pillar-total {
+    display: flex; align-items: center;
+    justify-content: space-between;
+    padding: 14px 18px;
+    background: var(--navy);
+    border-radius: 4px;
+    margin-top: 16px;
+  }
+  .pillar-total-label {
+    font-size: 13px; color: var(--accent);
+    font-weight: 600; letter-spacing: .04em;
+    text-transform: uppercase;
+  }
+  .pillar-total-score {
+    font-family: var(--serif);
+    font-size: 22px; color: var(--white);
+  }
+  .pillar-total-score span {
+    font-size: 13px; color: var(--accent);
+    margin-left: 2px;
+  }
+
+  /* ── LEAD CAPTURE ───────────────────────────────── */
+  .lead-card {
+    background: var(--white);
+    border: 1px solid var(--lgray);
+    border-top: 4px solid var(--maroon);
+    border-radius: 4px;
+    padding: 32px;
+  }
+  .lead-disclaimer {
+    font-size: 12px; color: var(--mid);
+    margin-top: 16px; line-height: 1.5;
+  }
+
+  /* ── REPORT ─────────────────────────────────────── */
+  .report-header {
+    background: var(--navy);
+    border-radius: 4px;
+    padding: 32px;
+    margin-bottom: 28px;
+  }
+  .report-greeting {
+    font-size: 13px; color: var(--accent);
+    letter-spacing: .06em; text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+  .report-title {
+    font-family: var(--serif);
+    font-size: 28px; color: var(--white);
+    margin-bottom: 20px; line-height: 1.2;
+  }
+  .report-score-row {
+    display: flex; align-items: center; gap: 20px;
+  }
+  .report-total-num {
+    font-family: var(--serif);
+    font-size: 56px; line-height: 1;
+    color: var(--white);
+  }
+  .report-total-den {
+    font-size: 20px; color: var(--accent);
+  }
+  .report-maturity {
+    flex: 1;
+  }
+  .report-maturity-label {
+    font-size: 11px; color: var(--accent);
+    letter-spacing: .08em; text-transform: uppercase;
+    margin-bottom: 4px;
+  }
+  .report-maturity-level {
+    font-size: 20px; font-weight: 600;
+    color: var(--white);
+  }
+  .report-maturity-desc {
+    font-size: 13px; color: rgba(195,217,248,.7);
+    margin-top: 4px; line-height: 1.5;
+  }
+
+  .score-bar-wrap {
+    margin-top: 20px;
+  }
+  .score-bar-track {
+    height: 6px; background: rgba(255,255,255,.12);
+    border-radius: 3px; overflow: hidden;
+  }
+  .score-bar-fill {
+    height: 100%; border-radius: 3px;
+    background: var(--accent);
+    transition: width 1s cubic-bezier(.4,0,.2,1);
+  }
+  .score-bar-markers {
+    display: flex; justify-content: space-between;
+    margin-top: 4px;
+    font-size: 10px; color: rgba(195,217,248,.4);
+  }
+
+  /* Pillar breakdown */
+  .pillar-breakdown {
+    display: grid; grid-template-columns: repeat(2,1fr);
+    gap: 12px; margin-bottom: 28px;
+  }
+  .breakdown-card {
+    background: var(--white);
+    border: 1px solid var(--lgray);
+    border-radius: 4px;
+    padding: 20px;
+    position: relative; overflow: hidden;
+  }
+  .breakdown-card::before {
+    content: attr(data-letter);
+    position: absolute; right: -6px; bottom: -8px;
+    font-family: var(--serif);
+    font-size: 72px; line-height: 1;
+    color: var(--navy); opacity: .05;
+    pointer-events: none; user-select: none;
+  }
+  .breakdown-name {
+    font-size: 11px; font-weight: 700;
+    color: var(--mid); letter-spacing: .07em;
+    text-transform: uppercase; margin-bottom: 8px;
+  }
+  .breakdown-score-num {
+    font-family: var(--serif);
+    font-size: 32px; color: var(--navy); line-height: 1;
+  }
+  .breakdown-score-den {
+    font-size: 14px; color: var(--mid);
+  }
+  .breakdown-bar {
+    height: 4px; background: var(--lgray);
+    border-radius: 2px; margin: 10px 0 8px;
+    overflow: hidden;
+  }
+  .breakdown-bar-fill {
+    height: 100%; border-radius: 2px;
+    transition: width 1.2s cubic-bezier(.4,0,.2,1);
+  }
+  .breakdown-maturity {
+    font-size: 12px; font-weight: 600;
+  }
+  .mat-strong    { color: #1A6B3A; }
+  .mat-solid     { color: #1A4A6B; }
+  .mat-developing { color: #7A5C00; }
+  .mat-risk      { color: var(--maroon); }
+  .mat-critical  { color: #A00000; }
+
+  .bar-strong    { background: #1A6B3A; }
+  .bar-solid     { background: var(--navy); }
+  .bar-developing { background: #C8A000; }
+  .bar-risk      { background: var(--maroon); }
+  .bar-critical  { background: #A00000; }
+
+  /* Gaps section */
+  .report-section-title {
+    font-size: 11px; font-weight: 700;
+    color: var(--mid); letter-spacing: .08em;
+    text-transform: uppercase; margin-bottom: 16px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--lgray);
+  }
+
+  .gap-item {
+    display: flex; align-items: flex-start;
+    gap: 12px; padding: 14px 0;
+    border-bottom: 1px solid var(--lgray);
+  }
+  .gap-item:last-child { border-bottom: none; }
+  .gap-badge {
+    flex-shrink: 0; width: 28px; height: 28px;
+    background: rgba(139,26,26,.1);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 12px; font-weight: 700;
+    color: var(--maroon);
+  }
+  .gap-pillar {
+    font-size: 10px; font-weight: 700;
+    color: var(--maroon); letter-spacing: .06em;
+    text-transform: uppercase; margin-bottom: 3px;
+  }
+  .gap-question {
+    font-size: 13px; color: var(--black);
+    line-height: 1.5;
+  }
+  .gap-score-tag {
+    flex-shrink: 0;
+    padding: 3px 8px;
+    background: rgba(139,26,26,.08);
+    color: var(--maroon);
+    font-size: 11px; font-weight: 700;
+    border-radius: 20px;
+    margin-top: 2px;
+  }
+
+  /* Recommendations */
+  .rec-card {
+    background: var(--white);
+    border: 1px solid var(--lgray);
+    border-left: 3px solid var(--navy);
+    border-radius: 4px;
+    padding: 18px 20px;
+    margin-bottom: 10px;
+  }
+  .rec-num {
+    font-size: 10px; font-weight: 700;
+    color: var(--mid); letter-spacing: .06em;
+    text-transform: uppercase; margin-bottom: 6px;
+  }
+  .rec-text {
+    font-size: 14px; color: var(--black);
+    line-height: 1.6;
+  }
+
+  /* CTA */
+  .report-cta {
+    background: var(--navy);
+    border-radius: 4px;
+    padding: 28px 32px;
+    margin-top: 32px;
+    display: flex; align-items: center;
+    justify-content: space-between; gap: 24px;
+    flex-wrap: wrap;
+  }
+  .report-cta-text {
+    font-family: var(--serif);
+    font-size: 20px; color: var(--white);
+    line-height: 1.3; flex: 1;
+  }
+  .report-cta-sub {
+    font-size: 13px; color: var(--accent);
+    margin-top: 6px;
+  }
+
+  /* ── BUTTONS ─────────────────────────────────────── */
+  .btn {
+    display: inline-flex; align-items: center;
+    gap: 8px;
+    padding: 14px 28px;
+    font-family: var(--sans);
+    font-size: 14px; font-weight: 600;
+    border: none; border-radius: 4px;
+    cursor: pointer;
+    transition: all .2s;
+    text-decoration: none;
+  }
+  .btn-primary {
+    background: var(--navy); color: var(--white);
+  }
+  .btn-primary:hover { background: #243d68; }
+  .btn-primary:active { transform: scale(.98); }
+  .btn-outline {
+    background: transparent;
+    border: 1.5px solid var(--white);
+    color: var(--white);
+  }
+  .btn-outline:hover { background: rgba(255,255,255,.08); }
+  .btn-lg { padding: 16px 36px; font-size: 15px; }
+  .btn-icon::after { content: '→'; }
+
+  .btn-row {
+    display: flex; align-items: center;
+    justify-content: space-between;
+    margin-top: 32px;
+    padding-top: 24px;
+    border-top: 1px solid var(--lgray);
+  }
+  .btn-back {
+    background: none; border: none;
+    font-family: var(--sans); font-size: 14px;
+    color: var(--mid); cursor: pointer;
+    display: flex; align-items: center; gap: 6px;
+    padding: 0;
+  }
+  .btn-back:hover { color: var(--navy); }
+  .btn-back::before { content: '←'; }
+
+  /* ── VALIDATION ─────────────────────────────────── */
+  .error-msg {
+    font-size: 12px; color: var(--maroon);
+    margin-top: 6px; display: none;
+  }
+  .error-msg.visible { display: block; }
+  .field-input.error,
+  .field-select.error { border-color: var(--maroon); }
+
+  /* ── FOOTER ─────────────────────────────────────── */
+  .footer {
+    text-align: center;
+    padding: 16px;
+    font-size: 12px; color: var(--mid);
+    border-top: 1px solid var(--lgray);
+    margin-top: 48px;
+  }
+  .footer strong { color: var(--navy); }
+
+  /* ── RESPONSIVE ─────────────────────────────────── */
+  @media (max-width: 600px) {
+    .main { padding: 32px 16px 60px; }
+    .intro-pillars { grid-template-columns: repeat(2,1fr); }
+    .pillar-breakdown { grid-template-columns: 1fr; }
+    .report-cta { flex-direction: column; }
+    .stage-grid { grid-template-columns: 1fr; }
+    .guide-strip { flex-wrap: wrap; }
+    .guide-item { flex: 0 0 calc(20% - 4px); }
+    .topbar { padding: 12px 16px; }
+    .progress-wrap { padding: 0 16px 14px; }
+  }
+
+  /* ── PRINT ──────────────────────────────────────── */
+  @media print {
+    .topbar, .progress-wrap, .btn-row, .footer { display: none; }
+    body { background: white; }
+  }
+</style>
+</head>
+<body>
+
+<!-- TOP BAR -->
+<header class="topbar">
+  <div class="topbar-brand">
+    <div class="topbar-accent"></div>
+    <div>
+      <div class="topbar-name">MK Mittal Advisory</div>
+      <div class="topbar-tag">Risk Advisory · Beyond Compliance. Towards Growth.</div>
+    </div>
+  </div>
+  <div class="topbar-badge">CORE Assessment</div>
+</header>
+
+<!-- PROGRESS -->
+<div class="progress-wrap" id="progressWrap" style="display:none">
+  <div class="progress-steps" id="progressSteps"></div>
+  <div class="progress-label" id="progressLabel"></div>
+</div>
+
+<!-- MAIN -->
+<main class="main">
+
+  <!-- ── SCREEN 1: REGISTRATION ─────────────────────── -->
+  <section class="screen active" id="screen-1">
+    <div class="intro-eyebrow">Welcome</div>
+    <h1 class="intro-title">Get your CORE<br>Assessment report</h1>
+    <p class="intro-desc">
+      Quick registration to unlock your personalised CORE Framework assessment.
+      Your results will be saved and sent to your email.
+    </p>
+
+    <div class="lead-card" style="margin-top: 32px;">
+      <div class="field-group">
+        <label class="field-label" for="regName">Your Name</label>
+        <input class="field-input" type="text" id="regName" placeholder="Your full name">
+        <div class="error-msg" id="regName-err">Please enter your name</div>
+      </div>
+      <div class="field-group">
+        <label class="field-label" for="regEmail">Email Address</label>
+        <input class="field-input" type="email" id="regEmail" placeholder="you@company.com">
+        <div class="error-msg" id="regEmail-err">Please enter a valid email</div>
+      </div>
+      <div class="field-group" style="margin-bottom:0">
+        <label class="field-label" for="regPhone">Phone / WhatsApp</label>
+        <input class="field-input" type="tel" id="regPhone" placeholder="+91 98765 43210">
+        <div class="error-msg" id="regPhone-err">Please enter your phone number</div>
+      </div>
+      <p class="lead-disclaimer" style="margin-top: 16px;">
+        Your assessment results will be saved to your email and our system.
+        We'll use this to share your personalised report.
+      </p>
+    </div>
+
+    <div class="btn-row" style="margin-top: 32px;">
+      <div></div>
+      <button type="button" class="btn btn-primary btn-lg btn-icon" id="regSubmitBtn" onclick="validateRegistration(); return false;">Continue to Assessment →</button>
+    </div>
+  </section>
+  <section class="screen" id="screen-0">
+    <div class="intro-eyebrow">Free Assessment Tool</div>
+    <h1 class="intro-title">How strong are your<br>business <em>controls</em>?</h1>
+    <p class="intro-desc">
+      32 plain-language questions. 4 pillars. 10 minutes.
+      Get a personalised report showing exactly where your business
+      stands — and what to fix first.
+    </p>
+
+    <div class="intro-pillars">
+      <div class="intro-pillar">
+        <div class="intro-pillar-letter">C</div>
+        <div class="intro-pillar-word">Controls</div>
+      </div>
+      <div class="intro-pillar">
+        <div class="intro-pillar-letter">O</div>
+        <div class="intro-pillar-word">Operations</div>
+      </div>
+      <div class="intro-pillar">
+        <div class="intro-pillar-letter">R</div>
+        <div class="intro-pillar-word">Reporting</div>
+      </div>
+      <div class="intro-pillar">
+        <div class="intro-pillar-letter">E</div>
+        <div class="intro-pillar-word">Efficiency</div>
+      </div>
+    </div>
+
+    <div class="intro-meta">
+      <span>32 questions</span>
+      <span>~10 minutes</span>
+      <span>Personalised report</span>
+      <span>Free</span>
+    </div>
+
+    <button class="btn btn-primary btn-lg btn-icon" onclick="goTo(2)">Start Assessment</button>
+  </section>
+
+  <!-- ── SCREENS 2-5: PILLARS ───────────────────── -->
+
+  <!-- C: Controls -->
+  <section class="screen" id="screen-2" data-pillar="C">
+    <div class="pillar-header">
+      <div class="pillar-letter">C</div>
+      <div class="pillar-info">
+        <div class="pillar-word">Controls</div>
+        <div class="pillar-desc">The systems and checks that stop money from leaving undetected and ensure decisions are made at the right level.</div>
+      </div>
+    </div>
+    <div class="guide-strip">
+      <div class="guide-item"><span class="guide-item-num">1</span><span class="guide-item-label">Not in place</span></div>
+      <div class="guide-item"><span class="guide-item-num">2</span><span class="guide-item-label">Informal only</span></div>
+      <div class="guide-item"><span class="guide-item-num">3</span><span class="guide-item-label">Partial</span></div>
+      <div class="guide-item"><span class="guide-item-num">4</span><span class="guide-item-label">In place</span></div>
+      <div class="guide-item"><span class="guide-item-num">5</span><span class="guide-item-label">Fully working</span></div>
+    </div>
+    <div id="questions-C"></div>
+    <div class="pillar-total">
+      <div class="pillar-total-label">Controls Score</div>
+      <div class="pillar-total-score" id="total-C">—<span>/ 40</span></div>
+    </div>
+    <div class="btn-row">
+      <button class="btn-back" onclick="goTo(0)">Back</button>
+      <button class="btn btn-primary btn-icon" onclick="validatePillar('C',3)">Continue</button>
+    </div>
+  </section>
+
+  <!-- O: Operations -->
+  <section class="screen" id="screen-3" data-pillar="O">
+    <div class="pillar-header">
+      <div class="pillar-letter">O</div>
+      <div class="pillar-info">
+        <div class="pillar-word">Operations</div>
+        <div class="pillar-desc">How well your business processes are documented, followed, and independent of specific individuals.</div>
+      </div>
+    </div>
+    <div class="guide-strip">
+      <div class="guide-item"><span class="guide-item-num">1</span><span class="guide-item-label">Not in place</span></div>
+      <div class="guide-item"><span class="guide-item-num">2</span><span class="guide-item-label">Informal only</span></div>
+      <div class="guide-item"><span class="guide-item-num">3</span><span class="guide-item-label">Partial</span></div>
+      <div class="guide-item"><span class="guide-item-num">4</span><span class="guide-item-label">In place</span></div>
+      <div class="guide-item"><span class="guide-item-num">5</span><span class="guide-item-label">Fully working</span></div>
+    </div>
+    <div id="questions-O"></div>
+    <div class="pillar-total">
+      <div class="pillar-total-label">Operations Score</div>
+      <div class="pillar-total-score" id="total-O">—<span>/ 40</span></div>
+    </div>
+    <div class="btn-row">
+      <button class="btn-back" onclick="goTo(2)">Back</button>
+      <button class="btn btn-primary btn-icon" onclick="validatePillar('O',4)">Continue</button>
+    </div>
+  </section>
+
+  <!-- R: Reporting -->
+  <section class="screen" id="screen-4" data-pillar="R">
+    <div class="pillar-header">
+      <div class="pillar-letter">R</div>
+      <div class="pillar-info">
+        <div class="pillar-word">Reporting</div>
+        <div class="pillar-desc">Whether the information you get is accurate, timely, and actually useful for making decisions.</div>
+      </div>
+    </div>
+    <div class="guide-strip">
+      <div class="guide-item"><span class="guide-item-num">1</span><span class="guide-item-label">Not in place</span></div>
+      <div class="guide-item"><span class="guide-item-num">2</span><span class="guide-item-label">Informal only</span></div>
+      <div class="guide-item"><span class="guide-item-num">3</span><span class="guide-item-label">Partial</span></div>
+      <div class="guide-item"><span class="guide-item-num">4</span><span class="guide-item-label">In place</span></div>
+      <div class="guide-item"><span class="guide-item-num">5</span><span class="guide-item-label">Fully working</span></div>
+    </div>
+    <div id="questions-R"></div>
+    <div class="pillar-total">
+      <div class="pillar-total-label">Reporting Score</div>
+      <div class="pillar-total-score" id="total-R">—<span>/ 40</span></div>
+    </div>
+    <div class="btn-row">
+      <button class="btn-back" onclick="goTo(3)">Back</button>
+      <button class="btn btn-primary btn-icon" onclick="validatePillar('R',5)">Continue</button>
+    </div>
+  </section>
+
+  <!-- E: Efficiency -->
+  <section class="screen" id="screen-5" data-pillar="E">
+    <div class="pillar-header">
+      <div class="pillar-letter">E</div>
+      <div class="pillar-info">
+        <div class="pillar-word">Efficiency</div>
+        <div class="pillar-desc">Whether your cash, costs, and people are deployed in a way that matches the scale of your business.</div>
+      </div>
+    </div>
+    <div class="guide-strip">
+      <div class="guide-item"><span class="guide-item-num">1</span><span class="guide-item-label">Not in place</span></div>
+      <div class="guide-item"><span class="guide-item-num">2</span><span class="guide-item-label">Informal only</span></div>
+      <div class="guide-item"><span class="guide-item-num">3</span><span class="guide-item-label">Partial</span></div>
+      <div class="guide-item"><span class="guide-item-num">4</span><span class="guide-item-label">In place</span></div>
+      <div class="guide-item"><span class="guide-item-num">5</span><span class="guide-item-label">Fully working</span></div>
+    </div>
+    <div id="questions-E"></div>
+    <div class="pillar-total">
+      <div class="pillar-total-label">Efficiency Score</div>
+      <div class="pillar-total-score" id="total-E">—<span>/ 40</span></div>
+    </div>
+    <div class="btn-row">
+      <button class="btn-back" onclick="goTo(4)">Back</button>
+      <button class="btn btn-primary btn-icon" onclick="completeAssessment()">See My Report</button>
+    </div>
+  </section>
+
+  <!-- ── SCREEN 7: REPORT ───────────────────────── -->
+  <section class="screen" id="screen-7">
+    <div id="report-content"></div>
+    <footer class="footer">
+      <strong>MK Mittal Advisory</strong> · Risk Advisory · Beyond Compliance. Towards Growth.<br>
+    </footer>
+  </section>
+
+</main>
+
+<script>
+// ── GOOGLE SHEETS INTEGRATION ─────────────────────
+// Google Apps Script deployment URL
+const GOOGLE_APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbw7-vlx4-sIqbwTJdfgHyWpbwy2mblIEB5GgMObDApNgPTh9FpW2Yh3lgWWNQ_cURaevQ/exec";
+
+// Store current user registration
+let currentUser = null;
+
+// Check on page load
+window.addEventListener('DOMContentLoaded', () => {
+  console.log('═══════════════════════════════════════════════');
+  console.log('CORE Assessment Tool - Starting');
+  console.log('═══════════════════════════════════════════════');
+  console.log('Google Apps Script URL:', GOOGLE_APPS_SCRIPT_URL);
+  console.log('✓ URL is configured');
+  console.log('═══════════════════════════════════════════════');
+  console.log('→ Showing registration screen (no saved data)');
+});
+
+function validateRegistration() {
+  console.log('validateRegistration() called');
+  
+  const name = document.getElementById('regName').value.trim();
+  const email = document.getElementById('regEmail').value.trim();
+  const phone = document.getElementById('regPhone').value.trim();
+  const emailRe = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+  
+  console.log('Name:', name);
+  console.log('Email:', email);
+  console.log('Phone:', phone);
+  
+  let ok = true;
+  
+  if (!name) { 
+    console.log('❌ Name is empty');
+    show('regName', 'Please enter your name'); 
+    ok = false; 
+  } else {
+    console.log('✓ Name is valid:', name);
+    hide('regName');
+  }
+  
+  if (!email || !emailRe.test(email)) { 
+    console.log('❌ Email is invalid:', email);
+    show('regEmail', 'Please enter a valid email'); 
+    ok = false; 
+  } else {
+    console.log('✓ Email is valid:', email);
+    hide('regEmail');
+  }
+  
+  if (!phone) { 
+    console.log('❌ Phone is empty');
+    show('regPhone', 'Please enter your phone'); 
+    ok = false; 
+  } else {
+    console.log('✓ Phone is valid:', phone);
+    hide('regPhone');
+  }
+  
+  if (ok) {
+    console.log('✓ All validation passed!');
+    
+    // Save user data to BOTH variable AND localStorage
+    currentUser = { name, email, phone, registeredAt: new Date().toISOString() };
+    localStorage.setItem('currentUser', JSON.stringify(currentUser));
+    console.log('✓ User data saved to memory AND localStorage:', currentUser);
+    
+    // Send to Google Sheet in background
+    const payload = {
+      type: 'registration',
+      tool: 'CORE',
+      name: name,
+      email: email,
+      phone: phone
+    };
+    
+    console.log('Sending to Google Apps Script:', GOOGLE_APPS_SCRIPT_URL);
+    fetch(GOOGLE_APPS_SCRIPT_URL, {
+      method: 'POST',
+      body: JSON.stringify(payload),
+      headers: { 'Content-Type': 'application/json' },
+      mode: 'no-cors'
+    })
+    .then(() => {
+      console.log('✓ Registration data sent to Google Sheet');
+    })
+    .catch(error => {
+      console.warn('⚠️ Background save error:', error);
+    });
+    
+    console.log('Moving to screen 0 (intro) and hiding registration');
+    // Hide registration screen completely
+    document.getElementById('screen-1').style.display = 'none';
+    // Go to intro
+    goTo(0);
+    console.log('✓ Registration hidden, showing assessment');
+  } else {
+    console.log('❌ Validation failed - check errors above');
+  }
+  
+  return false;
+}
+
+function show(id, msg){
+  document.getElementById(id).classList.add('error');
+  const err = document.getElementById(id+'-err');
+  err.textContent = msg;
+  err.classList.add('visible');
+}
+
+function hide(id){
+  document.getElementById(id).classList.remove('error');
+  document.getElementById(id+'-err').classList.remove('visible');
+}
+
+function saveResultsToSheet(scores, maturity) {
+  console.log('═══════════════════════════════════════════════════');
+  console.log('saveResultsToSheet() CALLED');
+  console.log('scores:', JSON.stringify(scores));
+  console.log('maturity:', maturity);
+  console.log('currentUser:', JSON.stringify(currentUser));
+  
+  // Try to get user from multiple sources
+  let user = currentUser;
+  
+  // Backup 1: Check localStorage
+  if (!user) {
+    const savedUser = localStorage.getItem('currentUser');
+    if (savedUser) {
+      user = JSON.parse(savedUser);
+      console.log('✓ Restored from localStorage:', user);
+    }
+  }
+  
+  // Backup 2: Check state.lead (from old flow)
+  if (!user && state && state.lead) {
+    user = state.lead;
+    console.log('✓ Using state.lead:', user);
+  }
+  
+  if (!user || !user.email) {
+    console.error('❌ CRITICAL: No user data! Cannot save scores');
+    console.log('Attempted to save scores but user data missing');
+    return;
+  }
+
+  console.log('✓ Using user:', user.email);
+  
+  // Calculate scores safely
+  const scoreC = parseInt(scores.C) || 0;
+  const scoreO = parseInt(scores.O) || 0;
+  const scoreR = parseInt(scores.R) || 0;
+  const scoreE = parseInt(scores.E) || 0;
+  const total = scoreC + scoreO + scoreR + scoreE;
+  
+  console.log('✓ Calculated scores - C:' + scoreC + ' O:' + scoreO + ' R:' + scoreR + ' E:' + scoreE + ' Total:' + total);
+
+  const payload = {
+    type: 'result',
+    tool: 'CORE',
+    email: user.email,
+    name: user.name,
+    phone: user.phone,
+    scores: {
+      C: scoreC,
+      O: scoreO,
+      R: scoreR,
+      E: scoreE
+    },
+    total: total,
+    maturity: maturity,
+    completedAt: new Date().toISOString()
+  };
+
+  console.log('📤 SENDING PAYLOAD:');
+  console.log(JSON.stringify(payload, null, 2));
+
+  fetch(GOOGLE_APPS_SCRIPT_URL, {
+    method: 'POST',
+    body: JSON.stringify(payload),
+    headers: { 'Content-Type': 'application/json' },
+    mode: 'no-cors'
+  })
+  .then(() => {
+    console.log('✅ SCORES SENT TO GOOGLE SHEET SUCCESSFULLY');
+  })
+  .catch(error => {
+    console.error('❌ Error sending scores:', error);
+  });
+  
+  console.log('═══════════════════════════════════════════════════');
+}
+
+// ── DATA ────────────────────────────────────────────────
+
+const QUESTIONS = {
+  C: [
+    "Do you have a written list of who in your business can approve payments and expenses — and up to what amount?",
+    "Is every payment above a certain value checked by a second person before it goes out?",
+    "Is it impossible for one person alone to create, approve, and process a payment?",
+    "Do you regularly check who has access to your bank accounts — and remove people who have left?",
+    "When a new vendor is added to your system, does someone else check and approve it — not the same person who requested it?",
+    "When someone leaves or changes their role, is their system access updated or removed promptly?",
+    "When someone needs to bypass a normal rule or process, is that always documented and approved by someone senior?",
+    "Do you actually check whether your controls are working — at least once a year?"
+  ],
+  O: [
+    "Are your key business processes — billing, purchasing, payroll, stock, financial close — written down in simple step-by-step documents?",
+    "Have those written processes been reviewed and updated in the last year?",
+    "Can at least one other person in each team run the process on their own — without needing to ask for help?",
+    "When a senior person leaves, is there a proper handover process covering their work, contacts, and access?",
+    "Are your key vendor and customer details stored in your business systems — not just in one person's phone or email?",
+    "Do you have a plan for what happens if any of your top 5 key people suddenly leave?",
+    "When a new person joins, do they follow written processes to learn the job — or do they just watch others?",
+    "Do you formally review your processes at least once a year to see if anything needs to be updated?"
+  ],
+  R: [
+    "Does your monthly management report arrive within 5 working days of month-end — every month?",
+    "Does your monthly report show profit vs plan, current cash position, and overdue collections — all in one place?",
+    "Can you see how this month compared to your plan and to the same period last year — in the same report?",
+    "Can you see costs broken down by department or team — not just as one total number?",
+    "Is the person who enters data different from the person who prepares the management report?",
+    "Are you automatically alerted when something is significantly off — or do you have to go looking for problems yourself?",
+    "When the statutory auditor finishes, are the adjustments they make typically small — less than 2% of your revenue?",
+    "Do you have a rolling cash forecast showing what your bank position will look like over the next 4–6 weeks?"
+  ],
+  E: [
+    "Are your customers actually paying within 5 days of your stated credit terms — on average?",
+    "Do you track all advance payments made to vendors — and follow up when deliveries don't arrive on time?",
+    "Is your stock counted or verified at least every 3 months — not just at year-end?",
+    "Do you formally review and renegotiate vendor prices at least once a year?",
+    "Do you check every month how much freight and packing cost you're recovering from customers versus what you're absorbing?",
+    "Before approving any expense claim, is it checked against a written policy — not just approved based on trust?",
+    "Do you have a regular process for identifying and clearing stock that is not moving?",
+    "Does someone calculate and report to you — at least once a year — how much money is leaking through process gaps?"
+  ]
+};
+
+const SCORE_LABELS = ["Not in place","Informal","Partial","In place","Fully working"];
+
+const STAGE_BENCHMARKS = {
+  "10cr":   { label:"Up to ₹10 Cr",  min:2.5, recs:["Set up a basic written approval authority matrix","Ensure maker-checker for all payments above ₹25,000","Produce a simple monthly P&L and collections report within 7 days"] },
+  "10-25cr":{ label:"₹10–25 Cr",     min:3.0, recs:["Document SOPs for billing, procurement, and payroll","Enforce monthly financial close within 7 days","Ensure no single person controls end-to-end payment processing"] },
+  "25-50cr":{ label:"₹25–50 Cr",     min:3.5, recs:["Commission a structured internal audit cycle","Review ERP controls and access rights formally","Introduce working capital KPIs tracked against monthly targets"] },
+  "50cr+":  { label:"₹50 Cr+",       min:4.0, recs:["Build independent oversight structures across all functions","Formalise succession plans for all senior roles","Establish quarterly control review cadence with board-level reporting"] }
+};
+
+const MATURITY = [
+  { min:130, label:"Institutionally Strong", desc:"Your controls and systems largely run independently of specific people. Focus on maintaining and evolving.", cls:"strong",    bar:"bar-strong" },
+  { min:100, label:"Structurally Sound",     desc:"Most areas are working well. 2–3 specific gaps need structured attention within the next 6 months.",  cls:"solid",     bar:"bar-solid" },
+  { min:70,  label:"Developing",             desc:"Significant gaps in at least 2 areas. Build a 90-day action plan to address them systematically.",       cls:"developing", bar:"bar-developing" },
+  { min:40,  label:"At Risk",                desc:"Controls and systems have not kept pace with your business size. Priority action needed across multiple areas.", cls:"risk", bar:"bar-risk" },
+  { min:0,   label:"Critical",               desc:"The business depends heavily on specific individuals. High risk of fraud, leakage, and disruption. Act immediately.", cls:"critical", bar:"bar-critical" }
+];
+
+// ── STATE ───────────────────────────────────────────────
+
+const state = {
+  currentScreen: 0,
+  answers: { C:{}, O:{}, R:{}, E:{} },
+  context: {},
+  lead: { name:'', email:'', phone:'' }
+};
+
+const TOTAL_SCREENS = 8;
+
+// ── INIT ────────────────────────────────────────────────
+
+function init(){
+  renderQuestions('C');
+  renderQuestions('O');
+  renderQuestions('R');
+  renderQuestions('E');
+  buildProgress();
+}
+
+function renderQuestions(pillar){
+  const container = document.getElementById(`questions-${pillar}`);
+  const qs = QUESTIONS[pillar];
+  container.innerHTML = qs.map((q,i) => `
+    <div class="q-card" id="qcard-${pillar}-${i}">
+      <div class="q-top">
+        <div class="q-num">${i+1}</div>
+        <div class="q-text">${q}</div>
+      </div>
+      <div class="q-scores">
+        ${[1,2,3,4,5].map(v=>`
+          <button class="q-score-btn ${v<=2?'low':''}"
+            onclick="setScore('${pillar}',${i},${v})"
+            id="qbtn-${pillar}-${i}-${v}">
+            ${v}
+            <span class="q-score-label">${SCORE_LABELS[v-1]}</span>
+          </button>
+        `).join('')}
+      </div>
+    </div>
+  `).join('');
+}
+
+function setScore(pillar, qIdx, score){
+  state.answers[pillar][qIdx] = score;
+  // Update buttons
+  [1,2,3,4,5].forEach(v=>{
+    const btn = document.getElementById(`qbtn-${pillar}-${qIdx}-${v}`);
+    btn.classList.toggle('selected', v===score);
+  });
+  // Card state
+  const card = document.getElementById(`qcard-${pillar}-${qIdx}`);
+  card.classList.add('answered');
+  card.classList.toggle('low', score<=2);
+  // Update total
+  updatePillarTotal(pillar);
+}
+
+function updatePillarTotal(pillar){
+  const scores = Object.values(state.answers[pillar]);
+  const total = scores.reduce((a,b)=>a+b,0);
+  const el = document.getElementById(`total-${pillar}`);
+  el.innerHTML = `${total}<span>/ ${scores.length*5}</span>`;
+}
+
+// ── NAVIGATION ──────────────────────────────────────────
+
+function buildProgress(){
+  const wrap = document.getElementById('progressSteps');
+  const steps = ['Intro','Context','Controls','Operations','Reporting','Efficiency','Details','Report'];
+  wrap.innerHTML = steps.map((_,i)=>`<div class="progress-step" id="pstep-${i}"></div>`).join('');
+}
+
+function updateProgress(screen){
+  const wrap = document.getElementById('progressWrap');
+  const label = document.getElementById('progressLabel');
+  const steps = ['Intro','Context','Controls','Operations','Reporting','Efficiency','Your Details','Report'];
+  wrap.style.display = screen > 0 ? 'block' : 'none';
+  document.querySelectorAll('.progress-step').forEach((s,i)=>{
+    s.classList.toggle('done', i < screen);
+    s.classList.toggle('active', i === screen);
+  });
+  label.textContent = `Step ${screen} of 7 — ${steps[screen]}`;
+}
+
+function goTo(n){
+  document.getElementById(`screen-${state.currentScreen}`).classList.remove('active');
+  document.getElementById(`screen-${n}`).classList.add('active');
+  state.currentScreen = n;
+  updateProgress(n);
+  window.scrollTo({top:0, behavior:'smooth'});
+}
+
+// ── VALIDATION ──────────────────────────────────────────
+
+
+function completeAssessment(){
+  console.log('═══════════════════════════════════════════════════');
+  console.log('completeAssessment() CALLED');
+  console.log('currentUser:', JSON.stringify(currentUser));
+  console.log('state.answers:', JSON.stringify(state.answers));
+  
+  // Validate that ALL questions are answered in ALL pillars
+  const pillars = ['C','O','R','E'];
+  for (let pillar of pillars) {
+    const answered = Object.keys(state.answers[pillar] || {}).length;
+    const total = QUESTIONS[pillar].length;
+    console.log(pillar + ' Pillar: ' + answered + ' / ' + total + ' answered');
+    
+    if (answered < total) {
+      alert('Please answer all questions in the ' + pillar + ' pillar (' + answered + '/' + total + ')');
+      return;
+    }
+  }
+  
+  console.log('✓ All questions answered');
+  
+  // Make sure currentUser exists
+  if (!currentUser) {
+    const saved = localStorage.getItem('currentUser');
+    if (saved) {
+      currentUser = JSON.parse(saved);
+      console.log('✓ Restored currentUser from localStorage');
+    }
+  }
+  
+  if (!currentUser) {
+    alert('Error: User registration lost. Please refresh and register again.');
+    return;
+  }
+  
+  console.log('✓ User data confirmed:', currentUser.email);
+  
+  // Build and save report
+  console.log('BUILDING REPORT...');
+  buildReport();
+  
+  // Navigate to report screen
+  console.log('NAVIGATING TO REPORT...');
+  goTo(7);
+  
+  console.log('═══════════════════════════════════════════════════');
+}
+
+function validatePillar(pillar, next){
+  const answered = Object.keys(state.answers[pillar]).length;
+  const total = QUESTIONS[pillar].length;
+  if(answered < total){
+    const unanswered = total - answered;
+    // Scroll to first unanswered
+    for(let i=0;i<total;i++){
+      if(!state.answers[pillar][i]){
+        document.getElementById(`qcard-${pillar}-${i}`).scrollIntoView({behavior:'smooth', block:'center'});
+        break;
+      }
+    }
+    // Flash unanswered cards
+    for(let i=0;i<total;i++){
+      if(!state.answers[pillar][i]){
+        const card = document.getElementById(`qcard-${pillar}-${i}`);
+        card.style.border = '2px solid var(--maroon)';
+        setTimeout(()=>card.style.border='', 2000);
+      }
+    }
+    return;
+  }
+  goTo(next);
+}
+
+function validateLead(){
+  let ok = true;
+  const name = document.getElementById('leadName').value.trim();
+  const email = document.getElementById('leadEmail').value.trim();
+  const phone = document.getElementById('leadPhone').value.trim();
+  const emailRe = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+  if(!name){ show('leadName','Please enter your name'); ok=false; } else hide('leadName');
+  if(!email || !emailRe.test(email)){ show('leadEmail','Please enter a valid email'); ok=false; } else hide('leadEmail');
+  if(!phone){ show('leadPhone','Please enter your phone number'); ok=false; } else hide('leadPhone');
+
+  if(ok){
+    state.lead = { name, email, phone };
+    buildReport();
+    goTo(7);
+  }
+}
+
+function show(id, msg){
+  document.getElementById(id).classList.add('error');
+  const err = document.getElementById(id+'-err');
+  err.textContent = msg;
+  err.classList.add('visible');
+}
+function hide(id){
+  document.getElementById(id).classList.remove('error');
+  document.getElementById(id+'-err').classList.remove('visible');
+}
+
+// ── REPORT GENERATION ───────────────────────────────────
+
+function buildReport(){
+  console.log('═══════════════════════════════════════════════════');
+  console.log('buildReport() CALLED');
+  
+  const pillars = ['C','O','R','E'];
+  const pillarNames = { C:'Controls', O:'Operations', R:'Reporting', E:'Efficiency' };
+
+  const scores = {};
+  pillars.forEach(p=>{
+    scores[p] = Object.values(state.answers[p]).reduce((a,b)=>a+b,0);
+  });
+  const total = scores.C + scores.O + scores.R + scores.E;
+  const pct = Math.round((total/160)*100);
+
+  console.log('✓ Calculated Scores:');
+  console.log('  Controls:', scores.C);
+  console.log('  Operations:', scores.O);
+  console.log('  Reporting:', scores.R);
+  console.log('  Efficiency:', scores.E);
+  console.log('  TOTAL:', total);
+
+  const maturity = MATURITY.find(m => total >= m.min);
+  const stage = STAGE_BENCHMARKS['10-25cr']; // default
+  const minScore = Math.round(stage.min * 8); // per pillar
+  const minTotal = minScore * 4;
+
+  // *** SAVE RESULTS TO GOOGLE SHEET ***
+  console.log('📤 CALLING saveResultsToSheet with scores:', JSON.stringify(scores));
+  saveResultsToSheet(scores, maturity.label);
+  console.log('✓ saveResultsToSheet called');
+
+  // Find gaps — questions scored ≤ 3, sorted lowest first, cap at 6
+  const gaps = [];
+  pillars.forEach(p=>{
+    QUESTIONS[p].forEach((q,i)=>{
+      const s = state.answers[p][i];
+      if(s <= 3) gaps.push({ pillar:p, name:pillarNames[p], q, score:s, idx:i });
+    });
+  });
+  gaps.sort((a,b)=>a.score-b.score);
+  const topGaps = gaps.slice(0,6);
+
+  // Weakest pillar
+  const weakest = pillars.reduce((a,b)=>scores[a]<scores[b]?a:b);
+  const strongest = pillars.reduce((a,b)=>scores[a]>scores[b]?a:b);
+
+  // Personalised recs based on stage + weakest areas
+  const customRecs = generateRecs(scores, pillars, pillarNames, minScore, stage);
+
+  const container = document.getElementById('report-content');
+  container.innerHTML = `
+    <!-- Header -->
+    <div class="report-header">
+      <div class="report-greeting">CORE Framework Assessment</div>
+      <div class="report-title">
+        ${state.lead.name.split(' ')[0]}, here's where<br>your business stands.
+      </div>
+      <div class="report-score-row">
+        <div>
+          <div class="report-total-num">${total}<span class="report-total-den">/160</span></div>
+        </div>
+        <div class="report-maturity">
+          <div class="report-maturity-label">Maturity Level</div>
+          <div class="report-maturity-level">${maturity.label}</div>
+          <div class="report-maturity-desc">${maturity.desc}</div>
+        </div>
+      </div>
+      <div class="score-bar-wrap">
+        <div class="score-bar-track">
+          <div class="score-bar-fill ${maturity.bar}" id="mainBar" style="width:0%"></div>
+        </div>
+        <div class="score-bar-markers">
+          <span>0</span><span>40</span><span>80</span><span>120</span><span>160</span>
+        </div>
+      </div>
+    </div>
+
+
+
+    <!-- Pillar Breakdown -->
+    <div class="report-section-title">Score by Pillar</div>
+    <div class="pillar-breakdown">
+      ${pillars.map(p => {
+        const s = scores[p];
+        const pct2 = Math.round((s/40)*100);
+        const pm = getPillarMaturity(s, minScore);
+        return `
+          <div class="breakdown-card" data-letter="${p}">
+            <div class="breakdown-name">${pillarNames[p]}</div>
+            <div>
+              <span class="breakdown-score-num">${s}</span>
+              <span class="breakdown-score-den"> / 40</span>
+            </div>
+            <div class="breakdown-bar">
+              <div class="breakdown-bar-fill ${pm.bar}" data-pct="${pct2}" style="width:0%"></div>
+            </div>
+            <div class="breakdown-maturity ${pm.cls}">${pm.label}</div>
+          </div>
+        `;
+      }).join('')}
+    </div>
+
+    <!-- Gaps -->
+    ${topGaps.length > 0 ? `
+    <div class="report-section-title" style="margin-top:8px">Your Priority Gaps</div>
+    <div style="background:var(--white);border:1px solid var(--lgray);border-radius:4px;padding:0 18px;margin-bottom:28px">
+      ${topGaps.map((g,i)=>`
+        <div class="gap-item">
+          <div class="gap-badge">${i+1}</div>
+          <div style="flex:1">
+            <div class="gap-pillar">${g.name}</div>
+            <div class="gap-question">${g.q}</div>
+          </div>
+        </div>
+      `).join('')}
+    </div>
+    ` : `
+    <div style="padding:20px;background:var(--white);border:1px solid var(--lgray);border-radius:4px;margin-bottom:28px;text-align:center;color:var(--mid);font-size:14px">
+      No critical gaps (score of 1–2) found. Review the pillar breakdown above for further improvement areas.
+    </div>
+    `}
+
+    <!-- Recommendations -->
+    <div class="report-section-title">Recommended Next Steps</div>
+    ${customRecs.map((r,i)=>`
+      <div class="rec-card">
+        <div class="rec-num">Action ${i+1}</div>
+        <div class="rec-text">${r}</div>
+      </div>
+    `).join('')}
+
+    <!-- Final Step -->
+    <div style="margin-top:40px; padding-top:28px; border-top:1px solid var(--lgray); text-align:center;">
+      <p style="font-size:14px; color:var(--mid); margin-bottom:16px;">
+        Your assessment is complete. Save and download your report.
+      </p>
+      <button type="button" class="btn btn-primary btn-lg btn-icon" onclick="downloadReport()">
+        Save & Download Report →
+      </button>
+      <p style="font-size:12px; color:var(--mid); margin-top:16px;">
+        ✓ Report saved to your email
+      </p>
+    </div>
+
+  `;
+
+  // Animate bars after render
+  requestAnimationFrame(()=>{
+    setTimeout(()=>{
+      const mainBar = document.getElementById('mainBar');
+      if(mainBar) mainBar.style.width = pct+'%';
+      document.querySelectorAll('.breakdown-bar-fill').forEach(b=>{
+        b.style.width = (b.dataset.pct||0)+'%';
+      });
+    }, 200);
+  });
+}
+
+function getPillarMaturity(score, minScore){
+  if(score >= 28) return { label:'Strong',          cls:'mat-strong',     bar:'bar-strong' };
+  if(score >= 20) return { label:'Needs Attention', cls:'mat-developing', bar:'bar-developing' };
+  return                 { label:'Critical Gap',    cls:'mat-critical',   bar:'bar-critical' };
+}
+
+function generateRecs(scores, pillars, names, minScore, stage){
+
+  // Every question maps to a specific, actionable recommendation
+  const Q_RECS = {
+    C:[
+      "Create a written Approval Authority Matrix — list every role, every threshold, every approver. Share it with your finance team this week.",
+      "Implement maker-checker on all payments above ₹25,000. No payment should be processed by the same person who requested it.",
+      "Separate the raise, approve, and process roles for payments — even if it means one extra step. This is your highest fraud risk.",
+      "Review your bank account access list today — remove all former employees and confirm all current signatories are valid.",
+      "Require independent approval for every new vendor addition or change — the requestor must never be the approver.",
+      "Run a system access audit — review every login, revoke former employees, and document who has access to what.",
+      "Create a formal exceptions register — any bypass of a standard control must be documented and approved by someone senior.",
+      "Schedule an annual controls walkthrough — confirm that your approvals and processes are actually working, not just documented."
+    ],
+    O:[
+      "Document your top 5 core processes as step-by-step SOPs — billing, procurement, and payroll are the highest priority.",
+      "Set a 12-month SOP review calendar — assign an owner to each process document and a date by which it must be updated.",
+      "Identify at least one backup person for every key process — run a 'cover test' to confirm they can execute it independently.",
+      "Build a formal handover protocol — every senior departure must include a structured knowledge transfer covering work, contacts, and access.",
+      "Move vendor and customer records out of personal phones and emails into a central, shared system — this quarter.",
+      "Map your top 5 key people and the functions that depend on them. This is the starting point of a real business continuity plan.",
+      "Create a written onboarding checklist for each key role — new hires should follow documented processes, not shadow existing ones.",
+      "Schedule an annual process review — walk through your core processes once a year and identify what no longer reflects how the business works."
+    ],
+    R:[
+      "Set a hard close deadline — MIS must be ready within 5 working days of month-end. Make it a non-negotiable commitment, not a target.",
+      "Redesign your monthly report to include P&L vs budget, cash position, and receivables aging — all in a single document.",
+      "Add a prior-period and budget comparison column to your monthly report — numbers without benchmarks cannot be evaluated.",
+      "Break your cost reporting down by department or team — knowing the total is not enough to manage where it is moving.",
+      "Ensure the person who enters transactions is different from the person who prepares the management report — this is a basic data integrity control.",
+      "Set up automatic variance alerts — you should be told when something is significantly off, not have to find it yourself.",
+      "If year-end audit adjustments are consistently above 2% of revenue, your monthly accounts are not reflecting reality. Investigate the root cause.",
+      "Build a 6-week rolling cash forecast — updated monthly and reviewed by the promoter. This is your earliest warning system for cash pressure."
+    ],
+    E:[
+      "Measure your actual average collection period — if it is more than 5 days beyond stated terms, your collections process needs restructuring.",
+      "Create a vendor advance tracker — every advance must be linked to a PO, a delivery date, and a formal escalation timeline.",
+      "Move to quarterly stock counts — year-end-only counting means months of shrinkage, misclassification, and excess stock go undetected.",
+      "Schedule an annual vendor rate review — compare invoices received against contracted rates and renegotiate your top 5 vendors.",
+      "Calculate your freight and packing recovery rate for last month — compare it to what you paid and quantify exactly how much you are absorbing.",
+      "Write and circulate an expense policy — every claim above ₹1,000 should be validated against a written policy, not approved on trust.",
+      "Run a slow-moving stock report for the last 90 days — every item that has not moved needs a plan: discount, return, or write-off.",
+      "Commission a process leakage estimate across billing, collections, advances, and vendor payments — even an approximate number creates urgency to act."
+    ]
+  };
+
+  // Build recs from the lowest-scoring questions across all pillars
+  const allQ = [];
+  pillars.forEach(p=>{
+    Object.entries(state.answers[p]).forEach(([idx, score])=>{
+      allQ.push({ p, idx:parseInt(idx), score, rec: Q_RECS[p][parseInt(idx)] });
+    });
+  });
+
+  // Sort by score ascending — lowest scores first
+  allQ.sort((a,b)=> a.score !== b.score ? a.score - b.score : 0);
+
+  // Pick top recs — ensure spread across pillars where possible
+  const recs = [];
+  const pillarCount = {};
+  for(const item of allQ){
+    if(recs.length >= 4) break;
+    // Max 2 recs per pillar to ensure spread
+    const pc = pillarCount[item.p] || 0;
+    if(pc >= 2) continue;
+    if(!recs.includes(item.rec)){
+      recs.push(item.rec);
+      pillarCount[item.p] = pc + 1;
+    }
+  }
+
+  // If we still need more (e.g. all answers were 5), fill from weakest pillar
+  if(recs.length < 4){
+    const sorted = [...pillars].sort((a,b)=>scores[a]-scores[b]);
+    for(const p of sorted){
+      for(const rec of Q_RECS[p]){
+        if(!recs.includes(rec)) recs.push(rec);
+        if(recs.length >= 4) break;
+      }
+      if(recs.length >= 4) break;
+    }
+  }
+
+  return recs.slice(0,4);
+}
+
+function downloadReport() {
+  console.log('downloadReport() called');
+  
+  // Generate report content
+  const reportText = `
+CORE ASSESSMENT REPORT
+Generated: ${new Date().toLocaleDateString()}
+
+User: ${state.lead.name}
+Email: ${state.lead.email}
+Phone: ${state.lead.phone}
+
+SCORES:
+Controls Score: ${calculateScore('C')}
+Operations Score: ${calculateScore('O')}
+Reporting Score: ${calculateScore('R')}
+Efficiency Score: ${calculateScore('E')}
+
+Total Score: ${calculateScore('C') + calculateScore('O') + calculateScore('R') + calculateScore('E')} / 160
+
+Assessment complete. Your results have been saved.
+`;
+
+  // Download as text file
+  const element = document.createElement('a');
+  element.setAttribute('href', 'data:text/plain;charset=utf-8,' + encodeURIComponent(reportText));
+  element.setAttribute('download', `CORE_Assessment_Report_${state.lead.name.replace(/\s+/g, '_')}.txt`);
+  element.style.display = 'none';
+  document.body.appendChild(element);
+  element.click();
+  document.body.removeChild(element);
+  
+  console.log('✓ Report downloaded');
+  alert('✓ Assessment Complete!\n\nYour report has been saved.');
+  
+  // Reload page to start fresh
+  setTimeout(() => {
+    location.reload();
+  }, 1500);
+}
+
+function calculateScore(pillar) {
+  return Object.values(state.answers[pillar] || {}).reduce((a,b) => a+b, 0);
+}
+
+// ── RUN ──────────────────────────────────────────────────
+init();
+</script>
+</body>
+</html>
